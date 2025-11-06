@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <div style="text-align: center; margin-top: 20px;">
+    <h1 class="heading">Todo Application</h1>
+    <div style="margin-top: 10px;">
+      <button id="loginBtn" onclick="showLogin()">Login</button>
+      <button id="signupBtn" onclick="showSignup()">Signup</button>
+      <button id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Login/Signup Section -->
+  <div id="authSection" style="text-align: center; margin-top: 20px;">
+    <div id="loginForm" style="display:none;">
+      <h3>Login</h3>
+      <input type="email" id="loginEmail" placeholder="Email"><br><br>
+      <input type="password" id="loginPassword" placeholder="Password"><br><br>
+      <button onclick="login()">Login</button>
+    </div>
+
+    <div id="signupForm" style="display:none;">
+      <h3>Signup</h3>
+      <input type="email" id="signupEmail" placeholder="Email"><br><br>
+      <input type="password" id="signupPassword" placeholder="Password"><br><br>
+      <button onclick="signup()">Signup</button>
+    </div>
+  </div>
+
+  <!-- Todo Section -->
+  <center>
+    <div class="container" id="todoSection" style="text-align: center; display:none;">
+      <input placeholder="Enter Todo..." id="todoInput" type="text" />
+      <button onclick="addTodo()">Add Todo</button>
+      <button onclick="deleteAll()">Delete All</button>
+      <hr />
+      <ul id="list"></ul>
+    </div>
+  </center>
+
+  <script src="app.js"></script>
+</body>
+</html>
